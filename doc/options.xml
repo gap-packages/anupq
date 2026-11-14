@@ -102,7 +102,8 @@ the maximum possible for the <C>pq</C> program) is taken, except for
 (see&nbsp;<Ref Func="PqPCover" Style="Text"/>). Let <A>F</A> be the argument (or start group of the process
 in the interactive case) for the function; then for <C>PqDescendants</C> the
 default is <C>PClassPGroup(<A>F</A>) + 1</C>, and for the special case of
-<C>PqPCover</C> the default is <C>PClassPGroup(<A>F</A>)</C>.
+<C>PqPCover</C> the default is <C>PClassPGroup(<A>F</A>)</C>. A class bound
+above 63 is an error.
 </Item>
 
 <Mark><C>pQuotient := <A>Q</A></C>
