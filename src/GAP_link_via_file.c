@@ -132,7 +132,7 @@ static int read_char_from_GAP(void)
 **          calculate the stabiliser of the supplied representative using GAP
 **
 */
-void insoluble_stab_gens(int rep,
+void insoluble_stab_gens(Label rep,
                          int orbit_length,
                          struct pga_vars *pga,
                          struct pcp_vars *pcp)

@@ -246,7 +246,7 @@ int ***read_stabiliser_gens(int nr_gens, int ***sol_gens, struct pga_vars *pga)
 *F  insoluble_stab_gens( <rep>, <orbit_length> )
 **          calculate the stabiliser of the supplied representative using GAP
 */
-void insoluble_stab_gens(int rep,
+void insoluble_stab_gens(Label rep,
                          int orbit_length,
                          struct pga_vars *,
                          struct pcp_vars *)
@@ -254,7 +254,7 @@ void insoluble_stab_gens(int rep,
    char str[MAXWORD];
 
    sprintf(str,
-           "stab := ANUPQstabilizer( %d, %d, ANUPQglb );;1;\n",
+           "stab := ANUPQstabilizer( %" PRId64 ", %d, ANUPQglb );;1;\n",
            rep,
            orbit_length);
    WriteGap(str);
