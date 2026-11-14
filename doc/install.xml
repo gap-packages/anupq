@@ -97,6 +97,34 @@ make
 to compile the binary and to install it in the appropriate place.
 <P/>
 
+<Index Key="--with-pc-generator-bits"><C>--with-pc-generator-bits</C></Index>
+<Index>limits of the pq program</Index>
+The <C>pq</C> program packs a pc generator number, a defining generator
+number and the class into one 31-bit word, and an exponent together with a
+generator number. By default it gives 16 bits to a pc generator and 9 to a
+defining generator, which allows 65535 pc generators (at every stage of the
+computation, including the <M>p</M>-cover before redundant generators are
+eliminated), 511 defining generators, class 63 and primes less than
+<M>2^{15}</M>. The option <C>--with-pc-generator-bits=<A>n</A></C> of
+<C>configure</C>, for <M>1 \leq n \leq 24</M>, gives <M>n</M> bits to a pc
+generator, which allows <M>2^n - 1</M> pc generators, <M>2^{25-n} - 1</M>
+defining generators and primes less than <M>2^{31-n}</M>; the class bound
+stays 63. For example,
+
+<Listing><![CDATA[
+./configure --with-pc-generator-bits=18
+]]></Listing>
+
+builds a <C>pq</C> program for 262143 pc generators, 127 defining
+generators and primes less than <M>2^{13}</M>. The &ANUPQ; functions pass a
+pc <M>p</M>-group to the <C>pq</C> program with one defining generator per
+pc generator, so this build rejects pc groups of order greater than
+<M>p^{127}</M>. The &ANUPQ; package asks the <C>pq</C> program for its
+limits when it is loaded (<C>pq -L</C> prints them), stores them in
+<C>ANUPQData.limits</C> (see&nbsp;<Ref Var="ANUPQData" Style="Text"/>), and checks
+the number of defining generators and the prime against them.
+<P/>
+
 <Index Key="ANUPQ_GAP_EXEC" Subkey="environment variable"><C>ANUPQ_GAP_EXEC</C></Index>
 The path of &GAP; (see <E>Note</E> below) used by the <C>pq</C> binary (the value
 <C>GAP</C> is set to in the <C>make</C> command) may be over-ridden by setting the
