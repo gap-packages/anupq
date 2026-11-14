@@ -808,4 +808,46 @@ Here the line <Q><C>#I ToPQ> class 63</C></Q> indicates that a directive to set
 the classbound to 63 was sent to the <C>pq</C> program.
 
 </Section>
+
+
+<Section Label="Limits of the pq program">
+<Heading>Limits of the pq program</Heading>
+
+<Index>limits of the pq program</Index>
+The <C>pq</C> program packs generator numbers, exponents and weights into
+32-bit integers. This imposes the following limits:
+
+<List>
+<Item>
+at most 511 defining generators; the &ANUPQ; functions stop with an error
+for more;
+</Item>
+<Item>
+primes less than <M>2^{15}</M>; the <C>Prime</C> option rejects larger ones;
+</Item>
+<Item>
+lower exponent-<M>p</M> class at most 63; a larger <C>ClassBound</C> is
+reduced to 63 without a warning;
+</Item>
+<Item>
+at most 65535 pc generators at every stage of the computation. This
+includes the generators of the <M>p</M>-cover, before the redundant ones
+are eliminated, so a quotient with fewer pc generators may still be out of
+reach.
+</Item>
+</List>
+
+When a class would need more pc generators, the <C>pq</C> program stops and
+the &ANUPQ; function signals an error. For example, the largest
+<M>2</M>-quotient of class 2 of the free group of rank 361 has
+<M>361 + 361 \cdot 362 / 2 = 65702</M> pc generators:
+
+<Log><![CDATA[
+gap> Pq( FreeGroup( 361 ) : Prime := 2, ClassBound := 2 );
+#I  The number of pc generators would exceed the limit 65535
+Error, pq program terminated, with error condition:
+  The number of pc generators would exceed the limit 65535
+]]></Log>
+
+</Section>
 </Chapter>
