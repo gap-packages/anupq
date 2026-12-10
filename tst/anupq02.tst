@@ -196,7 +196,7 @@ gap> P4 := DihedralGroup( 8 );
 gap> IsIsomorphicPGroup( P1, P4 );
 true
 
-# doc/non-interact.xml:674-692
+# doc/non-interact.xml:677-695
 gap> F := FreeGroup( "a", "b" );; a := F.1;; b := F.2;;
 gap> G := PcGroupFpGroup( F / [ a^2, b^2, Comm(b, a) ] );
 <pc group of size 4 with 2 generators>
@@ -215,7 +215,7 @@ gap> List(des, d -> Length( PCentralSeries( d, 2 ) ) - 1 );
   4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 
   4, 4, 4, 5, 5, 5, 5, 5 ]
 
-# doc/non-interact.xml:697-713
+# doc/non-interact.xml:700-716
 gap> F := FreeGroup( 2, "g" );
 <free group on the generators [ g1, g2 ]>
 gap> G := PcGroupFpGroup( F / [ F.1^3, F.2^3, Comm(F.1, F.2) ] );
@@ -232,7 +232,7 @@ gap> PqDescendants( G : OrderBound := 3, ClassBound := 2);
   <pc group of size 27 with 3 generators>, 
   <pc group of size 27 with 3 generators> ]
 
-# doc/non-interact.xml:719-734
+# doc/non-interact.xml:722-737
 gap> F := FreeGroup( 2, "g" );;
 gap> G := PcGroupFpGroup( F / [ F.1^5, F.2^5, Comm(F.2, F.1) ] );
 <pc group of size 25 with 2 generators>
@@ -248,7 +248,7 @@ gap> List(des, d -> Length( DerivedSeries( d ) ) );
 gap> List(des, d -> Maximum( List( d, Order ) ) );
 [ 5, 5, 5 ]
 
-# doc/non-interact.xml:762-774
+# doc/non-interact.xml:765-777
 gap> Q := Pq( FreeGroup(2) : Prime := 3, ClassBound := 1 );
 <pc group of size 9 with 2 generators>
 gap> des := PqDescendants( Q : StepSize := 1 );

@@ -1,7 +1,7 @@
 In this file we record the changes since the first GAP 4 release of
 the ANUPQ package.
 
-## 3.4.0 (unreleased)
+## 3.4.0 (2026-12-10)
 
 Many of the fixes and improvements in this release were contributed by
 GitHub user [tombouctou](https://github.com/tombouctou). Generative AI
@@ -65,6 +65,7 @@ helped to find and fix many of the bugs and to implement improvements.
   classes: after each step GAP read a listing of every relation from the
   `pq` program, to learn the order of the group (issue #6)
 * Determine the current directory without running the `pwd` program
+* The `pq` program is now version 1.10
 
 ## 3.3.3 (2025-11-25)
 
