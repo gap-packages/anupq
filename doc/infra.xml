@@ -826,8 +826,8 @@ for more;
 primes less than <M>2^{15}</M>; the <C>Prime</C> option rejects larger ones;
 </Item>
 <Item>
-lower exponent-<M>p</M> class at most 63; a larger <C>ClassBound</C> is
-reduced to 63 without a warning;
+lower exponent-<M>p</M> class at most 63; the <C>ClassBound</C> option
+rejects a larger bound;
 </Item>
 <Item>
 at most 65535 pc generators at every stage of the computation. This
