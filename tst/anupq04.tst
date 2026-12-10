@@ -10,7 +10,7 @@
 #
 gap> START_TEST("anupq04.tst");
 
-# doc/options.xml:19-29
+# doc/options.xml:19-30
 gap> AllANUPQoptions();
 [ "AllDescendants", "BasicAlgorithm", "Bounds", "CapableDescendants", 
   "ClassBound", "CustomiseOutput", "Exponent", "Filename", "GroupName", 

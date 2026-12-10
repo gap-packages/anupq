@@ -9,8 +9,8 @@ SetPackageInfo( rec(
 
 PackageName := "ANUPQ",
 Subtitle    := "ANU p-Quotient",
-Version     := "3.3.3dev",
-Date        := "25/11/2025", # dd/mm/yyyy format
+Version     := "3.4.0",
+Date        := "10/12/2026", # dd/mm/yyyy format
 License     := "Artistic-2.0",
 
 Persons := [ 
@@ -132,7 +132,7 @@ BannerFunction := function( info )
   str := ReplacedString( str, "by Greg Gamble (", "by Greg Gamble (GAP code, " );
   str := ReplacedString( str, "Nickel", "Nickel (GAP code)" );
   str := ReplacedString( str, "O'Brien (", "O'Brien (C code, " );
-  str := ReplacedString( str, "\nHomepage", "\nuses ANU pq binary (C code program) version: 1.9\nHomepage" );
+  str := ReplacedString( str, "\nHomepage", "\nuses ANU pq binary (C code program) version: 1.10\nHomepage" );
   return str;
 end,
 
