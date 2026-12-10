@@ -64,6 +64,10 @@ helped to find and fix many of the bugs and to implement improvements.
   level 2 or 3 than at level 1, hours instead of minutes for large
   classes: after each step GAP read a listing of every relation from the
   `pq` program, to learn the order of the group (issue #6)
+* Add the `configure` option `--with-pc-generator-bits=N`, which builds
+  the `pq` program for up to 2^N - 1 pc generators instead of 65535, at
+  the cost of fewer defining generators and smaller primes; the limits of
+  the installed binary are in `ANUPQData.limits`
 * Determine the current directory without running the `pwd` program
 * The `pq` program is now version 1.10
 

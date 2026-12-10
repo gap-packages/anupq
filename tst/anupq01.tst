@@ -10,7 +10,7 @@
 #
 gap> START_TEST("anupq01.tst");
 
-# doc/infra.xml:444-450
+# doc/infra.xml:452-458
 gap> F := FreeGroup("a", "b");
 <free group on the generators [ a, b ]>
 gap> PqGAPRelators(F, [ "a*b^2", "[a,b]^2*a", "[a,b,a,b]^a" ]);

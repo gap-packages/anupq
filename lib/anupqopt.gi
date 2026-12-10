@@ -221,7 +221,9 @@ InstallValue( ANUPQGlobalOptions, [ "Prime", "Exponent", "Relators" ] );
 ##  that is a valid value for the option, and `false' otherwise.
 ##
 InstallValue( ANUPQoptionChecks,
-              rec( Prime := x -> IsInt(x) and x < 2^15 and IsPrimeInt(x),
+              rec( Prime := x -> IsInt(x)
+                                 and x < 2^ANUPQData.limits.exponentbits
+                                 and IsPrimeInt(x),
                    pQuotient  := IsPcGroup and IsPGroup,
                    ClassBound := IsPosInt,
                    OrderBound := IsPosInt,
@@ -268,7 +270,8 @@ InstallValue( ANUPQoptionChecks,
 ##  values are valid types of the options in plain words.
 ##
 InstallValue( ANUPQoptionTypes,
-              rec( Prime := "prime integer less than 2^15",
+              rec( Prime := Concatenation( "prime integer less than 2^",
+                                String( ANUPQData.limits.exponentbits ) ),
                    pQuotient  := "pc p-group",
                    ClassBound := "positive integer",
                    OrderBound := "positive integer",

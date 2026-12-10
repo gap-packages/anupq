@@ -12,15 +12,6 @@
 #include "constants.h"
 #include "pq_functions.h"
 
-/* exponents are packed into the top WORD_LENGTH - SC2 bits of an int
-   (15 by default), so p - 1 must fit there; in RUN_TIME builds the split
-   is set at run time by GSC2 */
-#if defined (RUN_TIME)
-#define EXPONENT_BITS (WORD_LENGTH - GSC2)
-#else
-#define EXPONENT_BITS (WORD_LENGTH - SC2)
-#endif
-
 /* return TRUE if p is a prime the pq can handle, else say why not */
 int valid_prime(int p)
 {

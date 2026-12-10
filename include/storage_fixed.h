@@ -7,16 +7,27 @@
 **
 */
 
-/* the default values of SC1 and SC2 may be altered 
-   provided SC1 + SC2 + MAXCLASS = WORD_LENGTH */
+/* a structure word packs, from the top, the class (CLASS_BITS), a pc
+   generator number (SC2 bits) and a defining generator number (SC1 bits);
+   an exponent-generator pair packs the exponent above an SC2-bit
+   generator number; configure --with-pc-generator-bits sets SC2 */
+
+#ifndef PC_GENERATOR_BITS
+#define PC_GENERATOR_BITS 16
+#endif
+
+#define CLASS_BITS 6
 
 /* largest number of defining generators = 2^SC1 - 1 */
-#define SC1 9 
+#define SC1 (WORD_LENGTH - CLASS_BITS - SC2)
 #define MAXGENS ((1 << SC1) - 1)
 
 /* largest number of pc generators = 2^SC2 - 1 */
-#define SC2 16 
+#define SC2 PC_GENERATOR_BITS
 #define MAXPC ((1 << SC2) - 1)
+
+/* p - 1 must fit in the exponent field */
+#define EXPONENT_BITS (WORD_LENGTH - SC2)
 
 #define SC3 (SC1 + SC2)
 

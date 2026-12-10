@@ -32,6 +32,7 @@
    -l to compute no automorphism groups for the descendants of the
       last class of a p-group generation iteration -- they are not
       saved for further construction either;
+   -L prints the limits of the pq binary and exits;
    -s <integer> to allocate array of size <integer> for workspace y;
    -t to pass time limit in CPU seconds for computation
       where t = 0 implies infinite time;
@@ -64,6 +65,7 @@ int IterationClassBound = 0;
 
 
 static int process_parameters(int argc, char **argv);
+static void print_limits(void);
 
 int main(int argc, char **argv)
 {
@@ -78,11 +80,11 @@ int main(int argc, char **argv)
    /* process run-time parameters */
    if (process_parameters(argc, argv) == 0) {
 #if defined(RUN_TIME)
-      printf("Usage: pq [-b] [-c] [-d] [-G] [-g] [-i] [-k] [-l] "
+      printf("Usage: pq [-b] [-c] [-d] [-G] [-g] [-i] [-k] [-l] [-L] "
              "[-s <integer>] [-v] [-w <filename>]\n");
 #else
-      printf("Usage: pq [-b] [-G] [-g] [-i] [-k] [-l] [-s <integer>] [-v] [-w "
-             "<filename>]\n");
+      printf("Usage: pq [-b] [-G] [-g] [-i] [-k] [-l] [-L] [-s <integer>] "
+             "[-v] [-w <filename>]\n");
 #endif
       exit(INPUT_ERROR);
    }
@@ -113,6 +115,7 @@ static int process_parameters(int argc, char **argv)
 {
    int i;
    Logical error;
+   Logical limits = FALSE;
 
 #if defined(RUN_TIME)
    int A1, A3;
@@ -159,6 +162,8 @@ static int process_parameters(int argc, char **argv)
          format = FILE_INPUT;
       else if (strcmp(argv[i], "-l") == 0)
          NoLastClassAutomorphisms = TRUE;
+      else if (strcmp(argv[i], "-L") == 0)
+         limits = TRUE;
       else if (strcmp(argv[i], "-G") == 0) {
          Group_library = GAP_LIBRARY;
          menu = ISOM_MENU;
@@ -177,11 +182,26 @@ static int process_parameters(int argc, char **argv)
    ExamineOptions(A1, A3);
 #endif
 
+   if (limits) {
+      print_limits();
+      exit(SUCCESS);
+   }
+
 #if defined(GAP)
    CreateGAPLibraryFile();
 #endif
 
    return 1;
+}
+
+/* print the limits the packing of words imposes; GAP reads them */
+
+static void print_limits(void)
+{
+   printf("defining generators %d\n", (int)MAXGENS);
+   printf("pc generators %d\n", (int)MAXPC);
+   printf("class %d\n", (int)MAXCLASS);
+   printf("exponent bits %d\n", (int)EXPONENT_BITS);
 }
 
 #if defined(RUN_TIME)
