@@ -1,165 +1,103 @@
 #############################################################################
+##  
+##  Demo PackageInfo.g for the GitHubPagesForGAP
 ##
-#W  PackageInfo.g             ANUPQ Package                       Greg Gamble
-#W                                                              Werner Nickel
-#W                                                             Eamonn O'Brien
-#W                                                                   Max Horn
 
 SetPackageInfo( rec(
 
-PackageName := "ANUPQ",
-Subtitle    := "ANU p-Quotient",
-Version     := "3.3.3",
-Date        := "25/11/2025", # dd/mm/yyyy format
-License     := "Artistic-2.0",
+PackageName := "GitHubPagesForGAP",
 
-Persons := [ 
-  rec( 
-    LastName      := "Gamble",
-    FirstNames    := "Greg",
-    IsAuthor      := true,
-    IsMaintainer  := false,
-    Email         := "Greg.Gamble@uwa.edu.au",
-    #WWWHome       := "http://school.maths.uwa.edu.au/~gregg", # FIXME: broken URL?
-    PostalAddress := Concatenation(
-                       "Department of Mathematics and Statistics\n",
-                       "Curtin University\n",
-                       "GPO Box U 1987\n",
-                       "Perth WA 6845\n",
-                       "Australia" ),
-    Place         := "Perth",
-    Institution   := "Curtin University"
-  ),
-  rec( 
-    LastName      := "Nickel",
-    FirstNames    := "Werner",
-    IsAuthor      := true,
-    IsMaintainer  := false,
-    # MH: Werner rarely (if at all) replies to emails sent to this
-    # old email address. To discourage users from sending bug reports
-    # there, I have disabled it here.
-    #Email         := "nickel@mathematik.tu-darmstadt.de",
-    #WWWHome       := "https://www2.mathematik.tu-darmstadt.de/~nickel/",
-  ),
-  rec( 
-    LastName      := "O'Brien",
-    FirstNames    := "Eamonn",
-    IsAuthor      := true,
-    IsMaintainer  := false,
-    Email         := "obrien@math.auckland.ac.nz",
-    WWWHome       := "https://www.math.auckland.ac.nz/~obrien",
-    PostalAddress := Concatenation(
-                       "Department of Mathematics\n",
-                       "University of Auckland\n",
-                       "Private Bag 92019\n",
-                       "Auckland\n",
-                       "New Zealand\n" ),
-    Place         := "Auckland",
-    Institution   := "University of Auckland"
-  ),
+Subtitle := "A GitHub Pages generator for GAP packages",
+Version := "0.4",
+Date := "10/04/2025", # dd/mm/yyyy format
+License := "0BSD",
+
+Persons := [
   rec(
-   LastName      := "Horn",
-   FirstNames    := "Max",
-   IsAuthor      := false,
-   IsMaintainer  := true,
-   Email         := "mhorn@rptu.de",
-   WWWHome       := "https://www.quendi.de/math",
-   GitHubUsername := "fingolfin",
-   PostalAddress := Concatenation(
-                      "Fachbereich Mathematik\n",
-                      "RPTU Kaiserslautern-Landau\n",
-                      "Gottlieb-Daimler-Straße 48\n",
-                      "67663 Kaiserslautern\n",
-                      "Germany" ),
-   Place         := "Kaiserslautern, Germany",
-   Institution   := "RPTU Kaiserslautern-Landau"
- ),
-],  
+    LastName      := "Horn",
+    FirstNames    := "Max",
+    IsAuthor      := true,
+    IsMaintainer  := true,
+    Email         := "mhorn@rptu.de",
+    WWWHome       := "https://www.quendi.de/math",
+    GitHubUsername:= "fingolfin",
+    PostalAddress := Concatenation(
+                       "Fachbereich Mathematik\n",
+                       "RPTU Kaiserslautern-Landau\n",
+                       "Gottlieb-Daimler-Straße 48\n",
+                       "67663 Kaiserslautern\n",
+                       "Germany" ),
+    Place         := "Kaiserslautern, Germany",
+    Institution   := "RPTU Kaiserslautern-Landau"
+  ),
 
-Status         := "accepted",
-CommunicatedBy := "Charles Wright (Eugene)",
-AcceptDate     := "04/2002",
+  rec(
+    LastName      := "Thor",
+    FirstNames    := "A. U.",
+    IsAuthor      := true,
+    IsMaintainer  := false,
+    #Email         := "author@example.com",
+  ),
 
-SourceRepository := rec(
-    Type := "git",
-    URL := "https://github.com/gap-packages/anupq",
-),
-IssueTrackerURL:= Concatenation( ~.SourceRepository.URL, "/issues" ),
-PackageWWWHome := "https://gap-packages.github.io/anupq/",
-README_URL     := Concatenation(~.PackageWWWHome, "README.md"),
-PackageInfoURL := Concatenation(~.PackageWWWHome, "PackageInfo.g"),
-ArchiveURL     := Concatenation(~.SourceRepository.URL,
-                                "/releases/download/v", ~.Version,
-                                "/anupq-", ~.Version),
+  rec(
+    LastName      := "Itor",
+    FirstNames    := "Jan",
+    IsAuthor      := false,
+    IsMaintainer  := true,
+    #Email         := "janitor@example.com",
+  ),
+],
+
+Status := "other",
+
+# The following are not strictly necessary in your own PackageInfo.g
+# (in the sense that update.g only looks at the usual fields
+# like PackageWWWHome, ArchiveURL etc.). But they are convenient
+# if you use exactly the scheme for your package website that we propose.
+GithubUser := "gap-system",
+GithubRepository := ~.PackageName,
+GithubWWW := Concatenation("https://github.com/", ~.GithubUser, "/", ~.GithubRepository),
+
+PackageWWWHome := Concatenation("https://", ~.GithubUser, ".github.io/", ~.GithubRepository, "/"),
+README_URL     := Concatenation( ~.PackageWWWHome, "README.md" ),
+PackageInfoURL := Concatenation( ~.PackageWWWHome, "PackageInfo.g" ),
+# The following assumes you are using the Github releases system. If not, adjust
+# it accordingly.
+ArchiveURL     := Concatenation(~.GithubWWW,
+                    "/releases/download/v", ~.Version, "/",
+                    ~.GithubRepository, "-", ~.Version),
+
 ArchiveFormats := ".tar.gz .tar.bz2",
 
 AbstractHTML := 
-  "The <span class=\"pkgname\">ANUPQ</span> package provides an interactive \
-   interface to the p-quotient, p-group generation and standard presentation \
-   algorithms of the ANU pq C program.",
+  "This is a pseudo package that contains no actual\
+  <span class=\"pkgname\">GAP</span> code. Instead, it is a template for other\
+  GAP packages that allows to quickly setup GitHub Pages.",
 
 PackageDoc := rec(
-  BookName  := "ANUPQ",
+  BookName  := "GitHubPagesForGAP",
   ArchiveURLSubset := ["doc"],
-  HTMLStart := "doc/chap0_mj.html",
+  HTMLStart := "doc/chap0.html",
   PDFFile   := "doc/manual.pdf",
   SixFile   := "doc/manual.six",
-  LongTitle := "ANU p-Quotient",
+  LongTitle := "A GitHub Pages generator for GAP packages",
 ),
 
+# The following dependencies are fake and for testing / demo purposes
 Dependencies := rec(
-  GAP := ">= 4.9",
-  NeededOtherPackages := [ [ "autpgrp", ">=1.5" ] ],
-  SuggestedOtherPackages := [ ],
+  GAP := ">=4.8.1",
+  NeededOtherPackages := [
+    ["GAPDoc", ">= 1.2"],
+    ["IO", ">= 4.1"],
+  ],
+  SuggestedOtherPackages := [["orb", ">= 4.2"]],
   ExternalConditions := []
 ),
 
-AvailabilityTest := 
-  function()
-    # test for existence of the compiled binary
-    if Filename( DirectoriesPackagePrograms( "anupq" ), "pq" ) = fail then
-        LogPackageLoadingMessage(PACKAGE_WARNING, ["could not locate pq binary"]);
-        return false;
-    fi;
-    return true;
-  end,
+AvailabilityTest := ReturnTrue,
 
-# Show some extra info in the Banner
-BannerFunction := function( info )
-  local str, version;
+Keywords := ["GitHub Pages", "GAP"]
 
-  str := DefaultPackageBannerString( info );
-  str := ReplacedString( str, "by Greg Gamble (", "by Greg Gamble (GAP code, " );
-  str := ReplacedString( str, "Nickel", "Nickel (GAP code)" );
-  str := ReplacedString( str, "O'Brien (", "O'Brien (C code, " );
-  str := ReplacedString( str, "\nHomepage", "\nuses ANU pq binary (C code program) version: 1.9\nHomepage" );
-  return str;
-end,
-
-TestFile := "tst/testinstall.g",
-
-Keywords := [
-  "p-quotient",
-  "p-group generation",
-  "descendant",
-  "standard presentation",
-  ],
-
-
-AutoDoc := rec(
-    entities := rec(
-        VERSION := ~.Version,
-        RELEASEYEAR := ~.Date{[7..10]},
-        RELEASEDATE := function(date)
-          local day, month, year, allMonths;
-          day := Int(date{[1,2]});
-          month := Int(date{[4,5]});
-          year := Int(date{[7..10]});
-          allMonths := [ "January", "February", "March", "April", "May", "June", "July",
-                         "August", "September", "October", "November", "December"];
-          return Concatenation(String(day)," ", allMonths[month], " ", String(year));
-        end(~.Date),
-        AutPGrp := "<Package>AutPGrp</Package>",
-    ),
-),
 ));
+
+
