@@ -136,7 +136,7 @@ void interactive_pga(Logical group_present,
             store_definition_sets(pga->r, pga->s, pga->s, pga);
             get_definition_sets(pga);
             pga->print_degree = TRUE;
-            compute_degree(pga);
+            compute_degree(FALSE, pga);
             pga->print_degree = FALSE;
          }
          break;
@@ -202,7 +202,7 @@ void interactive_pga(Logical group_present,
          K = echelonise_matrix(S, pga->s, pga->q, pga->p, subset, pga);
          printf("The standard matrix is:\n");
          print_matrix(S, pga->s, pga->q);
-         printf("The label is %d\n", subgroup_to_label(S, K, subset, pga));
+         printf("The label is %" PRId64 "\n", subgroup_to_label(S, K, subset, pga));
          free_vector(subset, 0);
          break;
 

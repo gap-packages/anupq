@@ -37,11 +37,11 @@ struct pga_vars {
    int     nmr_centrals;	/* number of central automorphisms */
    int     nmr_stabilisers;	/* number of generators for stabiliser */
    int     Degree;		/* degree of permutation group */
-   int    *powers;		/* store powers of prime */
+   Label  *powers;		/* store powers of prime */
    int    *inverse_modp;	/* store inverses of 0 .. p - 1 */
    int    *list;		/* list of definition sets */
    int    *available;		/* number of available positions for each set */
-   int    *offset;		/* offset for each definition set */
+   Label  *offset;		/* offset for each definition set */
    int    nmr_def_sets;		/* number of definition sets */
    int    nmr_subgroups;	/* number of subgroups processed */
 

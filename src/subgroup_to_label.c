@@ -12,7 +12,7 @@
 
 /* compute the label for the allowable subgroup having standard matrix S */
 
-int subgroup_to_label(int **S, int K, int *subset, struct pga_vars *pga)
+Label subgroup_to_label(int **S, int K, int *subset, struct pga_vars *pga)
 
 /* bit string representation of definition set */
 /* definition set */
@@ -20,7 +20,7 @@ int subgroup_to_label(int **S, int K, int *subset, struct pga_vars *pga)
 {
    register int i, j;
    register int exp = 0;
-   register int label = 1;
+   register Label label = 1;
    register int index = 0;
 
    /* first determine the offset */

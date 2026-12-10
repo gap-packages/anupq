@@ -401,3 +401,29 @@ char ***allocate_char_array(int n, int m, int r, Logical zero)
 
    return a;
 }
+
+/* allocate space for a vector of n labels, whose subscript starts at 0 */
+
+Label *allocate_labels(size_t n)
+{
+   Label *a;
+
+   if ((a = (Label *)malloc((n < 4 ? 4 : n) * sizeof(Label))) == (Label *)0) {
+      perror("Call to allocate_labels");
+      exit(FAILURE);
+   }
+
+   return a;
+}
+
+/* change the size of a vector of labels to n */
+
+Label *reallocate_labels(Label *a, size_t n)
+{
+   if ((a = (Label *)realloc(a, (n < 4 ? 4 : n) * sizeof(Label))) == (Label *)0) {
+      perror("Call to reallocate_labels");
+      exit(FAILURE);
+   }
+
+   return a;
+}

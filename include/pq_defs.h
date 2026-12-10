@@ -30,6 +30,12 @@ typedef int Logical;
 #include <limits.h> 
 #include <time.h> 
 #include <assert.h> 
+#include <stdint.h>
+#include <inttypes.h>
+
+/* label of an allowable subgroup; there can be more than INT_MAX */
+typedef int64_t Label;
+#define LABEL_MAX INT64_MAX
 
 #ifdef HAVE_UNISTD_H
 #include <unistd.h>

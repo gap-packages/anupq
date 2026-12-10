@@ -302,8 +302,9 @@ static int **finish_pga_run(Logical *identity_map,
    int **subgroup_matrix;
    int K;            /* bit string representation of definition set */
    int *subset;      /* definition set */
-   int non_standard; /* label for allowable subgroup defining
+   Label label;      /* label for allowable subgroup defining
                         non-standard presentation */
+   int non_standard; /* its point in the permutations */
    int **map; /* automorphism to apply to presentation */
 #if defined(TIME)
    int t;
@@ -362,17 +363,17 @@ static int **finish_pga_run(Logical *identity_map,
 #if defined(DEBUG)
    pga->print_degree = TRUE;
 #endif
-   compute_degree(pga);
+   compute_degree(TRUE, pga);
    pga->print_degree = FALSE;
 
-   non_standard = subgroup_to_label(subgroup_matrix, K, subset, pga);
+   label = subgroup_to_label(subgroup_matrix, K, subset, pga);
 
    /* memory leakage September 1996 */
    free_vector(subset, 0);
    free_matrix(subgroup_matrix, pga->s, 0);
 
    if (output == MAX_STANDARD_PRINT) {
-      printf("Non-standard label is %d\n", non_standard);
+      printf("Non-standard label is %" PRId64 "\n", label);
       printf("Required step size is %d\n", pga->step_size);
       printf("Relative step size is %d\n", pga->s);
       printf("Rank of characteristic subgroup is %d\n", pga->q);
@@ -403,9 +404,11 @@ static int **finish_pga_run(Logical *identity_map,
    t = runTime();
 #endif
 
-   perms = permute_orbit(LINK_input, &non_standard, auts, pga, pcp);
-   if (perms == 0)
+   perms = permute_orbit(LINK_input, label, &non_standard, auts, pga, pcp);
+   if (perms == 0) {
       perms = permute_subgroups(LINK_input, &a, &b, &c, auts, pga, pcp);
+      non_standard = (int)label;
+   }
 
 #if defined(TIME)
    t = runTime() - t;
@@ -462,7 +465,7 @@ static int **finish_pga_run(Logical *identity_map,
    /* memory leakage September 1996 */
    free_vector(pga->list, 0);
    free_vector(pga->available, 0);
-   free_vector(pga->offset, 0);
+   free(pga->offset);
 
    return map;
 }
@@ -513,11 +516,13 @@ static int **find_stabiliser(Logical *identity_map,
    if (pga->rep[i] == rep[1]) {
       length[1] = orbit_length[i];
       if (output == MAX_STANDARD_PRINT)
-         printf("The non-standard subgroup %d has orbit representative %d\n",
+         printf("The non-standard subgroup %" PRId64
+                " has orbit representative %" PRId64 "\n",
                 point_label(non_standard),
                 point_label(pga->rep[i]));
    } else {
-      printf("%d is not an orbit representative\n", point_label(rep[1]));
+      printf("%" PRId64 " is not an orbit representative\n",
+             point_label(rep[1]));
       exit(FAILURE);
    }
 
