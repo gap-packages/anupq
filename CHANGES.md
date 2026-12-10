@@ -60,6 +60,10 @@ helped to find and fix many of the bugs and to implement improvements.
   version 3.2.1
 * Fix various issues which prevented ANUPQ from working with a native
   Windows (MinGW) build of GAP
+* Fix a `ClassBound` above 63 being cut to 63 without a warning, so that
+  `Pq` and `PqEpimorphism` returned a quotient of smaller class than asked
+  for, while other functions killed the `pq` program: such a bound is now
+  an error
 * Fix interactive functions such as `PqTails` being far slower at output
   level 2 or 3 than at level 1, hours instead of minutes for large
   classes: after each step GAP read a listing of every relation from the
