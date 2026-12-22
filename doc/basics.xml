@@ -237,11 +237,11 @@ as <E>definition</E> of this generator.
 <P/>
 
 As described in <Cite Key="NNN98"/>, a weighted labelled pcp of a <M>p</M>-group
-can be obtained stepping down its <M>p</M>-central series.
+can be obtained by stepping down its <M>p</M>-central series.
 <P/>
 
 So let us assume that a weighted labelled pcp of <M>G_i</M> is given. A
-straightforward way of of writing down a (not necessarily consistent)
+straightforward way of writing down a (not necessarily consistent)
 pcp for its <M>p</M>-cover is to add generators, one for each relation
 which is not a definition, and modify the right hand side of each such
 relation by multiplying it on the right by one of the new generators

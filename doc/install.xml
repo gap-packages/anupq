@@ -104,7 +104,7 @@ environment variable <C>ANUPQ_GAP_EXEC</C>. These values are only of interest
 when the <C>pq</C> program is run as a standalone; however, the <C>testPq</C>
 script assumes you have set one of these correctly (see Section&nbsp;<Ref Sect="Testing your ANUPQ installation" Style="Text"/>). When the <C>pq</C> program is started from &GAP;
 communication occurs via an iostream, so that the <C>pq</C> binary does not
-actually need to know a valid path for &GAP; is this case.
+actually need to know a valid path for &GAP; in this case.
 <P/>
 
 <E>Note.</E> By <Q>path of &GAP;</Q> we mean the path of the command used to

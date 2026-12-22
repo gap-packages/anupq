@@ -98,7 +98,7 @@ for the options of the functions that are described. The user will become
 best acquainted with the &ANUPQ; package by trying the examples. This
 chapter describes the non-interactive functions of the &ANUPQ; package,
 i.e.&nbsp;<Q>one-shot</Q> functions that invoke the <C>pq</C> program in such a way
-that once &GAP; has got what it needs, the <C>pq</C> is allowed to exit. It
+that once &GAP; has got what it needs, the <C>pq</C> program is allowed to exit. It
 is expected that most of the time, users will only need these functions.
 <P/>
 

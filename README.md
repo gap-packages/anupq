@@ -97,7 +97,7 @@ when the `pq` program is run  as  a  standalone;  however,  the  `testPq`
 script assumes you have set one of these correctly (see Section  "Testing
 your ANUPQ installation"). When the `pq`  program  is  started  from  GAP
 communication occurs via an iostream, so that the `pq`  binary  does  not
-actually need to know a valid path for GAP is this case.
+actually need to know a valid path for GAP in this case.
 
 *Note.* By "path of GAP" we mean the path of the command used to invoke
 GAP (which should be a script, e.g. the `gap.sh` script generated in  the
