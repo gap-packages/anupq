@@ -160,7 +160,7 @@ interactive process and a record <C>ANUPQData.io[<A>ioIndex</A>]</C> with some o
 all of the fields listed below is created. Whenever a non-interactive
 function is called (see Chapter&nbsp;<Ref Chap="non-interact" Style="Text"/>), the
 record <C>ANUPQData.ni</C> is updated with fields that, if bound, have exactly
-the same purpose as for a <C>ANUPQData.io[<A>ioIndex</A>]</C> record. 
+the same purpose as for an <C>ANUPQData.io[<A>ioIndex</A>]</C> record. 
 
 <List>
 <Mark><C>stream</C></Mark>
@@ -359,7 +359,7 @@ enables the display of most timing and memory usage data from the <C>pq</C>
 program, and also the number of identity instances when the <C>Identities</C>
 option is used. (Some timing and memory usage data, particularly when
 profuse in quantity, is <C>Info</C>-ed at <C>InfoANUPQ</C> level 3 instead.) Note
-that the the &GAP; functions <C>time</C> and <C>Runtime</C>
+that the &GAP; functions <C>time</C> and <C>Runtime</C>
 (see&nbsp;<Ref BookName="ref" Func="Runtime" Style="Text"/> in
 the &GAP; Reference Manual) count the time spent by &GAP; and <E>not</E> the
 time spent by the (external) <C>pq</C> program.
@@ -654,7 +654,7 @@ has executed successfully. If the function does <E>not</E> execute
 successfully, i.e.&nbsp;it runs into error and the user <K>quit</K>s the resulting
 <C>break</C> loop (see Section&nbsp;<Ref BookName="ref" Label="Break loops" Style="Text"/> in the Reference Manual)
 rather than attempting to repair the problem and typing <C>return;</C> then,
-unless the error at the kernel level, the
+unless the error is at the kernel level, the
 <C>OptionsStack</C> is reset. If an error is detected inside the kernel
 (hopefully, this should occur only rarely, if at all) then the options of
 that function will <E>not</E> be cleared from <C>OptionsStack</C>; in such cases:

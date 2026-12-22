@@ -185,12 +185,12 @@ arguments). Let <A>identity</A> be one such function in <A>funcs</A>. Then as ea
 lower exponent <A>p</A>-class quotient is formed, instances <M><A>identity</A>(<A>w1</A>,
 \dots, <A>wn</A>)</M> are added as relators to the pc presentation, where <M><A>w1</A>,
 \dots, <A>wn</A></M> are words in the pc generators of the quotient. At each
-class the class and number of pc generators is <C>Info</C>-ed at <C>InfoANUPQ</C>
+class the class and number of pc generators are <C>Info</C>-ed at <C>InfoANUPQ</C>
 level 1, the number of instances is <C>Info</C>-ed at <C>InfoANUPQ</C> level 2, and
 the instances that are evaluated are <C>Info</C>-ed at <C>InfoANUPQ</C> level 3. As
 usual timing information is <C>Info</C>-ed at <C>InfoANUPQ</C> level 2; and details
 of the processing of each instance from the <C>pq</C> program (which is often
-quite <E>voluminous</E>) is <C>Info</C>-ed at <C>InfoANUPQ</C> level 3. Try the examples
+quite <E>voluminous</E>) are <C>Info</C>-ed at <C>InfoANUPQ</C> level 3. Try the examples
 <C>"B2-4-Id"</C> and <C>"11gp-3-Engel-Id"</C> which demonstrate the usage of the
 <C>Identities</C> option; these are run using <C>PqExample</C> (see&nbsp;<Ref Func="PqExample" Style="Text"/>).
 Take note of Note 1.&nbsp;below in relation to the example <C>"B2-4-Id"</C>; the
@@ -298,7 +298,7 @@ value (or equivalently setting it to <K>true</K>), tells the <C>pq</C> program
 that the automorphisms it is given form a PAG-generating sequence (polycyclic
 generating sequence) for the automorphism group of <A>G</A>, which must therefore be
 <E>soluble</E>. This increases the efficiency of the computation; it also
-prevents the <C>pq</C> from calling &GAP; for orbit-stabilizer calculations.
+prevents the <C>pq</C> program from calling &GAP; for orbit-stabilizer calculations.
 By default, <C>PcgsAutomorphisms</C> is <K>false</K>; no function sets it in
 the background, so it must be passed explicitly.
 <P/>
@@ -460,7 +460,7 @@ algorithm be used for <M>p</M>-group generation. By default this algorithm is
 <Label Name="option CustomiseOutput"/><Index>option CustomiseOutput</Index></Mark>
 <Item>
 Specifies that fine tuning of the output is desired. The record <A>rec</A>
-should have any subset (or all) of the the following fields:
+should have any subset (or all) of the following fields:
 <List>
     <Mark><C>perm := <A>list</A></C></Mark>
     <Item>

@@ -15,11 +15,11 @@ In Section&nbsp;<Ref Sect="Computing p-Quotients" Style="Text"/>, we describe th
 access to the <M>p</M>-quotient algorithm.
 <P/>
 
-Section&nbsp;<Ref Sect="Computing Standard Presentations" Style="Text"/> describe functions that give
+Section&nbsp;<Ref Sect="Computing Standard Presentations" Style="Text"/> describes functions that give
 access to the standard presentation algorithm.
 <P/>
 
-Section&nbsp;<Ref Sect="Testing p-Groups for Isomorphism" Style="Text"/> describe functions that
+Section&nbsp;<Ref Sect="Testing p-Groups for Isomorphism" Style="Text"/> describes functions that
 implement an isomorphism test for <M>p</M>-groups using the standard
 presentation algorithm.
 <P/>

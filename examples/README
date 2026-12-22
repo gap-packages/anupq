@@ -111,7 +111,7 @@ argument `PqStart'.
 #alt: sub <var2> for <var1>
 
 says replace  <var1>  with  <var2>  if  `PqExample'  is  called  with
-argument `PqStart' (the idea being to  convert  the  example  form  a
+argument `PqStart' (the idea being to  convert  the  example  from  a
 non-interactive example to an interactive one).
 
 10. All other lines starting with  a  #  are  lines  that  should  be

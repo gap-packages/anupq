@@ -158,7 +158,7 @@ level to 2).
 Firstly, we run the example that allows pre-expansion of commutators (the
 function <C>PqLeftNormComm</C> is provided by the &ANUPQ; package;
 see&nbsp;<Ref Func="PqLeftNormComm" Style="Text"/>). Note that since the two commutators of this
-example are <E>very</E> long (taking more than an page to print), we have
+example are <E>very</E> long (taking more than a page to print), we have
 edited the output at this point.
 
 <Log><![CDATA[

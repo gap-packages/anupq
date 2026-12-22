@@ -14,7 +14,7 @@ in the <C>standalone-doc</C> directory).
 
 An interactive &ANUPQ; process is initiated by <C>PqStart</C> and terminated
 via <C>PqQuit</C>; these functions are described in 
-ection&nbsp;<Ref Sect="Starting and Stopping Interactive ANUPQ Processes" Style="Text"/>.
+Section&nbsp;<Ref Sect="Starting and Stopping Interactive ANUPQ Processes" Style="Text"/>.
 <P/>
 
 Each interactive &ANUPQ; function that manipulates an already started
@@ -57,7 +57,7 @@ information on the <C>pq</C> processes corresponding to any interactive
 <Description>
 activate an iostream for an interactive &ANUPQ; process (i.e. <C>PqStart</C>
 starts up a <C>pq</C> process and opens a &GAP; iostream to <Q>talk</Q> to that
-process) and returns an integer <A>i</A> that can be used to identify that
+process) and return an integer <A>i</A> that can be used to identify that
 process. The argument <A>G</A> should be an <E>fp group</E> or <E>pc group</E> that the
 user intends to manipulate using interactive &ANUPQ; functions. If the
 function is called without specifying <A>G</A>, a group can be read in by
@@ -501,7 +501,7 @@ illustrate, as for the interactive <C>StandardPresentation</C>
 separate calls to the <C>pq</C> program can now be achieved with a dialogue
 with just one <C>pq</C> process. Also, observe that calls to one of the
 standard presentation functions (as mentioned in the notes
-of&nbsp;<Ref Func="StandardPresentation" Label="interactive" Style="Text"/>) computes and stores both an fp
+of&nbsp;<Ref Func="StandardPresentation" Label="interactive" Style="Text"/>) compute and store both an fp
 group with a standard presentation and an epimorphism; subsequent calls
 to a standard presentation function for the same process simply return
 the appropriate stored value.
@@ -735,7 +735,7 @@ re-submit it and have the <C>pq</C> program recompute it.
 
 <E>Note:</E> See the function <C>PqPGSetDescendantToPcp</C>
 (<Ref Func="PqPGSetDescendantToPcp" Style="Text"/>) for a mechanism to make (the <M>p</M>-cover of) a
-particular descendants the current group of the process.
+particular descendant the current group of the process.
 <P/>
 
 The following example of the usage of <C>PqSetPQuotientToGroup</C>, which is
@@ -947,7 +947,7 @@ The possible <A>options</A> are the same as for the interactive <C>Pq</C>
 (see&nbsp;<Ref Func="Pq" Label="interactive" Style="Text"/>) function, except for <C>RedoPcp</C> (which, in any
 case, would be superfluous), namely: <C>Prime</C>, <C>ClassBound</C>, <C>Exponent</C>,
 <C>Relators</C>, <C>GroupName</C>, <C>Metabelian</C>, <C>Identities</C> and <C>OutputLevel</C>
-(see Chapter&nbsp;<Ref Chap="ANUPQ Options" Style="Text"/> for a detailed description for these
+(see Chapter&nbsp;<Ref Chap="ANUPQ Options" Style="Text"/> for a detailed description of these
 options). The option <C>Prime</C> is required unless already provided to
 <C>PqStart</C>.
 <P/>
@@ -1061,7 +1061,7 @@ For those familiar with the <C>pq</C> program, <C>PqNextClass</C> performs menu 
 <Func Name="PqComputePCover" Arg="i"/>
 <Func Name="PqComputePCover" Arg="" Label="for default process"/>
 <Description>
-for the <A>i</A>th or default interactive &ANUPQ; processi, directi, the <C>pq</C>
+for the <A>i</A>th or default interactive &ANUPQ; process, direct the <C>pq</C>
 program to compute the <M>p</M>-covering group of <C>ANUPQData.io[<A>i</A>].group</C>.
 In contrast to the function <C>PqPCover</C> (see&nbsp;<Ref Func="PqPCover" Style="Text"/>), this function does
 not return a &GAP; pc group.
@@ -1164,7 +1164,7 @@ item 3 of the Advanced <M>p</M>-Quotient menu.
 <Func Name="PqSetupTablesForNextClass" Arg="" Label="for default process"/>
 <Description>
 for the <A>i</A>th or default interactive &ANUPQ; process, direct the <C>pq</C>
-program to set up tables for the next class. As as side-effect,
+program to set up tables for the next class. As a side-effect,
 after <C>PqSetupTablesForNextClass(<A>i</A>)</C> the value returned by
 <C>PqPClass(<A>i</A>)</C> will be one more than it was previously.
 <P/>
@@ -1275,7 +1275,7 @@ the following <C>PqDoConsistencyCheck</C> calls (see&nbsp;<Ref Func="PqDoConsist
 <Mark><C><A>type</A> = 2</C>:</Mark>
 <Item>
 <C>PqDoConsistencyCheck(<A>i</A>, <A>b</A>, <A>b</A>, <A>a</A>)</C> checks for pc generators of
-indices <A>b</A>, <A>a</A> satisfyingx both <C><A>b</A> > <A>a</A></C> and <C>PqWeight(<A>i</A>, <A>b</A>) +
+indices <A>b</A>, <A>a</A> satisfying both <C><A>b</A> > <A>a</A></C> and <C>PqWeight(<A>i</A>, <A>b</A>) +
 PqWeight(<A>i</A>, <A>a</A>) + 1 = <A>weight</A></C>.
 </Item>
 <Mark><C><A>type</A> = 3</C>:</Mark>
@@ -1635,7 +1635,7 @@ defining generator.
 <Item>
 If the righthand side numbers are all the same, then the generator is a
 <M>p</M>-th power (of a <M>p</M>-th power of a <M>p</M>-th power, etc.). The number of
-repeated digits say how often a <M>p</M>-th power has to be taken.
+repeated digits says how often a <M>p</M>-th power has to be taken.
 <P/>
 
 In the following example, the generator number 31 is the eleventh power
@@ -1676,7 +1676,7 @@ component of the left-normed commutator is a <M>p</M>-th power, e.g.
 \endtt
 <P/>
 
-In this example, generator 25 is defined as commutator of generator 14
+In this example, generator 25 is defined as the commutator of generator 14
 and generator 1. The left-normed commutator is
 <Display>
 [(x1^{11})^{11}, x2, x1, x1]
@@ -1850,7 +1850,7 @@ performs menu item 3 of the Standard Presentation menu.
 <Description>
 for the <A>i</A>th or default interactive &ANUPQ; process, direct the <C>pq</C>
 program to compare the presentations in the files with names <A>f1</A> and <A>f2</A>
-and returns <K>true</K> if they are identical and <K>false</K> otherwise. For each
+and return <K>true</K> if they are identical and <K>false</K> otherwise. For each
 of the strings <A>f1</A> and <A>f2</A>, if the first character is not a <C>/</C> then it
 is assumed to be the path of a readable file relative to the directory in
 which &GAP; was started.
@@ -1860,7 +1860,7 @@ which &GAP; was started.
 <P/>
 
 The presentations in files <A>f1</A> and <A>f2</A> must have been generated by the
-<C>pq</C> program but they do <E>not</E> need to be <E>standard</E> presentations. If If
+<C>pq</C> program but they do <E>not</E> need to be <E>standard</E> presentations. If
 the presentations in files <A>f1</A> and <A>f2</A> <E>have</E> been generated by
 <C>PqSPStandardPresentation</C> (see&nbsp;<Ref Func="PqSPStandardPresentation" Style="Text"/>) then a
 <K>false</K> response from <C>PqSPCompareTwoFilePresentations</C> says the groups
@@ -2062,7 +2062,7 @@ Chapter&nbsp;<Ref Chap="ANUPQ Options" Style="Text"/> for details).
 <!-- %number of orbits, if either a summary or a complete listing (or both) of -->
 <!-- %orbit information was requested. -->
 for the <A>i</A>th or default interactive &ANUPQ; process, direct the <C>pq</C>
-to perform menu item 8 of the Advanced <M>p</M>-Group Generation menu.
+program to perform menu item 8 of the Advanced <M>p</M>-Group Generation menu.
 <P/>
 
 Here the options <A>options</A> recognised are <C>PcgsAutomorphisms</C>,
@@ -2082,7 +2082,7 @@ details). For the <C>CustomiseOutput</C> option only the setting of the
 <!-- %program to process the orbit representatives and output the reduced -->
 <!-- %<M>p</M>-cover to a file. -->
 for the <A>i</A>th or default interactive &ANUPQ; process, direct the <C>pq</C>
-to perform item 9 of the Advanced <M>p</M>-Group Generation menu.
+program to perform item 9 of the Advanced <M>p</M>-Group Generation menu.
 <P/>
 
 The options <A>options</A> may be any selection of the following:
@@ -2106,7 +2106,7 @@ directory whose name is stored in <C>ANUPQData.tmpdir</C>.
 <!-- %program to do a single stage of the descendants construction algorithm as -->
 <!-- %prescribed by <A>options</A>. -->
 for the <A>i</A>th or default interactive &ANUPQ; process, direct the <C>pq</C>
-to perform option 5 of the Advanced <M>p</M>-Group Generation menu.
+program to perform option 5 of the Advanced <M>p</M>-Group Generation menu.
 <P/>
 
 The possible options are <C>StepSize</C>, <C>PcgsAutomorphisms</C>,
@@ -2129,7 +2129,7 @@ in Chapter&nbsp;<Ref Chap="ANUPQ Options" Style="Text"/>.)
 For those familiar with using the <C>pq</C> program as a standalone we provide
 primitive read/write tools to communicate directly with an interactive
 &ANUPQ; process, started via <C>PqStart</C>. For the most part, it is up to
-the user to translate the output strings from <C>pq</C> program into a form
+the user to translate the output strings from the <C>pq</C> program into a form
 useful in &GAP;.
 
 <ManSection>
@@ -2137,7 +2137,7 @@ useful in &GAP;.
 <Func Name="PqRead" Arg="" Label="for default process"/>
 <Description>
 read a complete line of &ANUPQ; output, from the <A>i</A>th or default
-interactive &ANUPQ; process, if there is output to be read and returns
+interactive &ANUPQ; process, if there is output to be read and return
 <K>fail</K> otherwise. When successful, the line is returned as a string
 complete with trailing newline, colon, or question-mark character. Please
 note that it is possible to be <Q>too quick</Q> (i.e.&nbsp;the return can be
@@ -2156,7 +2156,7 @@ program.
 read and return as many <E>complete</E> lines of &ANUPQ; output, from the
 <A>i</A>th or default interactive &ANUPQ; process, as there are to be read,
 <E>at the time of the call</E>, as a list of strings with any trailing
-newlines removed and returns the empty list otherwise. <C>PqReadAll</C> also
+newlines removed and return the empty list otherwise. <C>PqReadAll</C> also
 writes each line read via <C>Info</C> at <C>InfoANUPQ</C> level 2. It doesn't try
 to distinguish banner and menu output from other output of the <C>pq</C>
 program. Whenever <C>PqReadAll</C> finds only a partial line, it waits for the
@@ -2171,7 +2171,7 @@ the output to be had from &ANUPQ;.
 <Func Name="PqReadUntil" Arg="i, IsMyLine, Modify" Label="with modify map"/>
 <Func Name="PqReadUntil" Arg="IsMyLine, Modify" Label="with modify map, for default process"/>
 <Description>
-read complete lines of &ANUPQ; output, from the <A>i</A>th or default
+reads complete lines of &ANUPQ; output, from the <A>i</A>th or default
 interactive &ANUPQ; process, <Q>chomps</Q> them (i.e.&nbsp;removes any trailing
 newline character), emits them to <C>Info</C> at <C>InfoANUPQ</C> level 2 (without
 trying to distinguish banner and menu output from other output of the

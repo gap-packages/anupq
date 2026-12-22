@@ -82,7 +82,7 @@ helped to find and fix many of the bugs and to implement improvements.
 
 * Fix a bug where calling `PqDescendants` too many times will result in a
   `"failed to launch child process"` error in `PQ_START`
-* Require GMP library for multiprecesion integer arithmetic, which is
+* Require GMP library for multiprecision integer arithmetic, which is
   already required by GAP itself, and without which some computations may
   produce strange errors or even wrong results
 * Improve build system to find GMP more reliably
@@ -109,7 +109,7 @@ helped to find and fix many of the bugs and to implement improvements.
 
 ## 3.2.4 (2022-02-22)
 
-* Fixed more compatibly issues under Windows/Cygwin
+* Fixed more compatibility issues under Windows/Cygwin
 * Fixed an issue that prevents anupq from linking on some systems
 
 ## 3.2.3 (2021-10-31)
