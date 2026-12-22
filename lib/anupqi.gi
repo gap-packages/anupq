@@ -426,14 +426,22 @@ end );
 ##  `"pQ"' (main $p$-Quotient menu) or `"SP' (Standard Presentation menu).
 ##
 InstallGlobalFunction( PQ_PC_PRESENTATION, function( datarec, menu )
-local gens, rels, p, fpgrp, iso, identities, pcgs, len, strp, i, j, Rel,
-      line;
+local gens, rels, p, class, fpgrp, iso, identities, pcgs, len, strp, i, j,
+      Rel, line;
 
   p := VALUE_PQ_OPTION("Prime", fail, datarec); # "Prime" is a `global' option
   # p may also have been taken from a p-group, bypassing the option check;
   # the pq stores exponents in 15 bits, so it cannot handle larger primes
   if not ANUPQoptionChecks.Prime(p) then
     Error("the pq program requires a prime p < 2^15, not ", p);
+  fi;
+
+  # checked before pq reads any input; `PqPCover' may have taken the class
+  # from a p-group, bypassing the option check, and the pq cuts a larger
+  # class bound to 63 without a warning
+  class := VALUE_PQ_OPTION("ClassBound", 63, datarec);
+  if not ANUPQoptionChecks.ClassBound(class) then
+    Error("the pq program requires a class bound of at most 63, not ", class);
   fi;
 
   PQ_MENU(datarec, menu);
@@ -460,7 +468,7 @@ local gens, rels, p, fpgrp, iso, identities, pcgs, len, strp, i, j, Rel,
     datarec.prevngens := 0;
     ToPQk(datarec, ["class ", 1], []);
   else
-    ToPQk(datarec, ["class ", VALUE_PQ_OPTION("ClassBound", 63, datarec)], []);
+    ToPQk(datarec, ["class ", class], []);
   fi;
   ToPQk(datarec, ["exponent ", VALUE_PQ_OPTION("Exponent", 0, datarec)], []);
                                              # "Exponent" is a `global' option
@@ -2677,8 +2685,10 @@ end );
 ##  Presentation menu.
 ##
 InstallGlobalFunction( PQ_SP_STANDARD_PRESENTATION, function( arg )
-local datarec, savefile, Q;
+local datarec, savefile, class, Q;
   datarec := arg[1];
+  # an error after pq has read part of the input would leave it waiting
+  class := VALUE_PQ_OPTION("ClassBound", 63);
   savefile := PQ_CHK_PATH( 
                   VALUE_PQ_OPTION( "StandardPresentationFile",
                                    Filename( ANUPQData.tmpdir, "SPres" ) ),
@@ -2701,7 +2711,7 @@ local datarec, savefile, Q;
   PQ_MENU(datarec, "SP");
   ToPQ(datarec, [ 2 ], [ "  #compute standard presentation" ]);
   ToPQ(datarec, [ savefile ], [ "  #file for saving pres'n" ]);
-  ToPQ(datarec, [ VALUE_PQ_OPTION("ClassBound", 63)], [ "  #class bound" ]);
+  ToPQ(datarec, [ class ], [ "  #class bound" ]);
 
   if 1 = Length(arg) then
     PQ_AUT_INPUT( datarec, Q );
