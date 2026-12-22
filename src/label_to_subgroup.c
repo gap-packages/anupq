@@ -20,7 +20,7 @@ enum {
    corresponding allowable subgroup and its definition set */
 
 int **
-label_to_subgroup(int *Index, int **subset, int label, struct pga_vars *pga)
+label_to_subgroup(int *Index, int **subset, Label label, struct pga_vars *pga)
 
 /* definition set for subgroup */
 
@@ -145,10 +145,10 @@ void GAP_factorise_subgroup(FILE *GAP_input,
 }
 
 /* find p-adic expansion of x, where x < p^(k + 1) */
-void find_padic(int x, int k, int p, int *expand, struct pga_vars *pga)
+void find_padic(Label x, int k, int p, int *expand, struct pga_vars *pga)
 {
    register int alpha;
-   register int val;
+   register Label val;
 
    while (x > 0 && k >= 0) {
       val = pga->powers[k];

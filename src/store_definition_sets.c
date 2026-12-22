@@ -26,7 +26,7 @@ void store_definition_sets(int r,
 
    pga->list = allocate_vector(nmr_of_sets, 0, FALSE);
    pga->available = allocate_vector(nmr_of_sets, 0, FALSE);
-   pga->offset = allocate_vector(nmr_of_sets, 0, FALSE);
+   pga->offset = allocate_labels(nmr_of_sets);
 }
 
 /* calculate r choose s */

@@ -84,6 +84,10 @@ void text(int message, int arg1, int arg2, int arg3, int arg4)
    case 19:
       PRINT("Evaluation in compute_degree may cause integer overflow\n");
       return;
+   case 20:
+      PRINT("The orbit of the allowable subgroup has more than %d elements\n",
+            arg1);
+      return;
    default:
       PRINT("Bad message number %d", message);
    }

@@ -17,14 +17,20 @@
    algorithms treat each orbit by itself and compare labels only by size,
    so acting on the orbit, numbered 1, ..., L in increasing order of
    labels, gives the same representative, word and stabiliser as acting
-   on all pga->Degree allowable subgroups.
+   on all allowable subgroups.
 
    Restrict to the orbit only if there are at least ORBIT_MIN_DEGREE
    allowable subgroups and the orbit has at most 1 / ORBIT_FRACTION of
    them: an image computed by itself costs more than one computed by
    compute_images, which runs through all allowable subgroups, so the
    orbit pays up to about a quarter of them, and a search given up at an
-   eighth costs at most about half of permuting them all. */
+   eighth costs at most about half of permuting them all.
+
+   With more than INT_MAX allowable subgroups, only the orbit can be
+   permuted.  It must then have fewer than INT_MAX points, and its
+   Schreier tree is built breadth-first: the words of the stack walk of
+   insoluble_compute_orbits have about a third as many letters as the
+   orbit has points, more than the workspace holds. */
 
 #ifndef ORBIT_MIN_DEGREE
 #define ORBIT_MIN_DEGREE 100000
@@ -33,53 +39,72 @@
 #define ORBIT_FRACTION 8
 #endif
 
-static int *orbit_labels = 0; /* label of each point, or 0 if unrestricted */
+/* the largest orbit with more than INT_MAX allowable subgroups: the orbit
+   algorithms allocate Degree + 1 entries */
+#define MAX_ORBIT (INT_MAX - 1)
+
+static Label *orbit_labels = 0; /* label of each point, or 0 if unrestricted */
+static Logical breadth_first = FALSE;
 
 /* the label of the allowable subgroup at this point of the permutations */
 
-int point_label(int point)
+Label point_label(int point)
 {
    return orbit_labels == 0 ? point : orbit_labels[point];
 }
 
+/* whether the Schreier tree of the orbit must be built breadth-first */
+
+Logical orbit_breadth_first(void)
+{
+   return breadth_first;
+}
+
 void free_orbit_labels(void)
 {
-   if (orbit_labels == 0)
-      return;
-   free_vector(orbit_labels, 1);
+   free(orbit_labels);
    orbit_labels = 0;
+   breadth_first = FALSE;
 }
 
 /* a set of labels: open addressing, 0 marks an empty slot */
 
 struct label_set {
-   int *slot;
-   int size; /* number of slots, a power of 2 */
-   int count;
+   Label *slot;
+   size_t size; /* number of slots, a power of 2 */
+   size_t count;
 };
 
-static int first_slot(int label, int size)
+static size_t first_slot(Label label, size_t size)
 {
    unsigned long long hash = (unsigned long long)label * 0x9E3779B97F4A7C15ULL;
 
-   return (int)((hash >> 32) & (unsigned long long)(size - 1));
+   return (size_t)(hash >> 32) & (size - 1);
 }
 
-static void add_to_slots(int *slot, int size, int label)
+static void add_to_slots(Label *slot, size_t size, Label label)
 {
-   int i;
+   size_t i;
 
    for (i = first_slot(label, size); slot[i] != 0; i = (i + 1) & (size - 1))
       ;
    slot[i] = label;
 }
 
+static Label *empty_slots(size_t size)
+{
+   Label *slot = allocate_labels(size);
+
+   memset(slot, 0, size * sizeof(Label));
+   return slot;
+}
+
 /* add label to set; return FALSE if it was there already */
 
-static Logical add_label(struct label_set *set, int label)
+static Logical add_label(struct label_set *set, Label label)
 {
-   int *old;
-   int i;
+   Label *old;
+   size_t i;
 
    for (i = first_slot(label, set->size); set->slot[i] != 0;
         i = (i + 1) & (set->size - 1))
@@ -89,11 +114,11 @@ static Logical add_label(struct label_set *set, int label)
    /* keep at most half of the slots used */
    if (2 * (set->count + 1) > set->size) {
       old = set->slot;
-      set->slot = allocate_vector(2 * set->size, 0, TRUE);
+      set->slot = empty_slots(2 * set->size);
       for (i = 0; i < set->size; ++i)
          if (old[i] != 0)
             add_to_slots(set->slot, 2 * set->size, old[i]);
-      free_vector(old, 0);
+      free(old);
       set->size *= 2;
    }
 
@@ -104,7 +129,7 @@ static Logical add_label(struct label_set *set, int label)
 
 static int compare_labels(const void *a, const void *b)
 {
-   int x = *(const int *)a, y = *(const int *)b;
+   Label x = *(const Label *)a, y = *(const Label *)b;
 
    return (x > y) - (x < y);
 }
@@ -151,13 +176,14 @@ static void free_image_space(struct image_space *space, struct pga_vars *pga)
    the automorphism matrix A; the standard matrix is set up as by
    label_to_subgroup, and the image as in find_image */
 
-static int
-orbit_image(int label, int **A, struct image_space *space, struct pga_vars *pga)
+static Label
+orbit_image(Label label, int **A, struct image_space *space, struct pga_vars *pga)
 {
    register int s = pga->s, q = pga->q, p = pga->p;
    register int i, j, c, sum;
    int lo = 0, hi = pga->nmr_def_sets - 1, mid;
-   int K, x, *set;
+   int K, *set;
+   Label x;
    int **S = space->S, **image = space->image;
 
    /* the definition set is the last one with offset below label */
@@ -199,45 +225,53 @@ orbit_image(int label, int **A, struct image_space *space, struct pga_vars *pga)
 
 /* the point of the orbit with this label */
 
-static int label_point(int label, int length)
+static int label_point(Label label, int length)
 {
-   int *found = (int *)bsearch(
-       &label, orbit_labels + 1, length, sizeof(int), compare_labels);
+   Label *found = (Label *)bsearch(
+       &label, orbit_labels + 1, length, sizeof(Label), compare_labels);
 
    return (int)(found - orbit_labels);
 }
 
 /* as permute_subgroups, but act only on the orbit of the allowable
-   subgroup with label *label, replace *label by its point and set
+   subgroup with the given label, store its point in *point and set
    pga->Degree to the length of the orbit; return 0, having changed
    nothing, if this does not pay or does not apply */
 
 int **permute_orbit(FILE *LINK_input,
-                    int *label,
+                    Label label,
+                    int *point,
                     int ***auts,
                     struct pga_vars *pga,
                     struct pcp_vars *pcp)
 {
    register int q = pga->q;
    register int n = pga->nmr_of_perms;
-   register int alpha, j, k;
+   register int alpha, k;
+   size_t j;
    int **A;
    int ***mats;   /* matrix of the automorphism of each permutation */
    int *identity; /* whether it is the identity */
-   int *orbit;    /* the orbit, in the order found */
-   int **image;   /* image[k][j]: label of the image of orbit[j] */
-   int length, size, limit, point;
+   Label *orbit;  /* the orbit, in the order found */
+   Label **image; /* image[k][j]: label of the image of orbit[j] */
+   size_t length, size, limit;
    struct label_set found;
    struct image_space space;
    int **perms = 0;
    Logical soluble_group;
+   Logical large = nmr_allowable_subgroups(pga) > INT_MAX;
 
-   if (pga->Degree < ORBIT_MIN_DEGREE || pga->space_efficient || n == 0)
+   if (!large &&
+       (pga->Degree < ORBIT_MIN_DEGREE || pga->space_efficient || n == 0))
       return 0;
+   if (large && pga->space_efficient) {
+      text(19, 0, 0, 0, 0);
+      exit(FAILURE);
+   }
 
    soluble_group = (pga->soluble || pga->Degree == 1 || pga->nmr_of_perms == 0);
 
-   /* permute_subgroups reports an invalid matrix */
+   /* permute_subgroups reports an invalid matrix, unless it cannot run */
    A = allocate_matrix(q, q, 0, FALSE);
    mats = (int ***)calloc(n + 1, sizeof(int **));
    identity = allocate_vector(n, 1, FALSE);
@@ -247,8 +281,13 @@ int **permute_orbit(FILE *LINK_input,
    }
    for (alpha = 1; alpha <= pga->m; ++alpha) {
       assemble_matrix(A, q, auts[alpha], pcp);
-      if (!valid_matrix(A, q, pga->p, 0))
-         goto cleanup;
+      if (!valid_matrix(A, q, pga->p, 0)) {
+         if (!large)
+            goto cleanup;
+         printf("The following automorphism matrix is invalid\n");
+         print_matrix(A, q, q);
+         exit(FAILURE);
+      }
       if ((k = pga->map[alpha]) == 0)
          continue;
       mats[k] = allocate_matrix(q, q, 0, FALSE);
@@ -257,17 +296,23 @@ int **permute_orbit(FILE *LINK_input,
    }
 
    /* the orbit by breadth-first search, given up beyond limit */
-   limit = pga->Degree / ORBIT_FRACTION;
+   limit = large ? MAX_ORBIT : (size_t)(pga->Degree / ORBIT_FRACTION);
    size = 1024;
-   orbit = allocate_vector(size, 1, FALSE);
-   image = allocate_matrix(n, size, 1, FALSE);
+   orbit = allocate_labels(size + 1);
+   image = (Label **)malloc((n + 1) * sizeof(Label *));
+   if (image == 0) {
+      perror("Call to permute_orbit");
+      exit(FAILURE);
+   }
+   for (k = 1; k <= n; ++k)
+      image[k] = allocate_labels(size + 1);
    found.size = 2 * size;
    found.count = 0;
-   found.slot = allocate_vector(found.size, 0, TRUE);
+   found.slot = empty_slots(found.size);
    setup_image_space(&space, pga);
    length = 1;
-   orbit[1] = *label;
-   add_label(&found, *label);
+   orbit[1] = label;
+   add_label(&found, label);
    for (j = 1; j <= length; ++j) {
       for (k = 1; k <= n; ++k) {
          if (identity[k]) {
@@ -277,37 +322,45 @@ int **permute_orbit(FILE *LINK_input,
          image[k][j] = orbit_image(orbit[j], mats[k], &space, pga);
          if (!add_label(&found, image[k][j]))
             continue;
-         if (length >= limit)
-            goto discard;
+         if (length >= limit) {
+            if (!large)
+               goto discard;
+            text(20, MAX_ORBIT, 0, 0, 0);
+            exit(FAILURE);
+         }
          if (length == size) {
-            orbit = reallocate_vector(orbit, size, 2 * size, 1, FALSE);
-            for (point = 1; point <= n; ++point)
-               image[point] =
-                   reallocate_vector(image[point], size, 2 * size, 1, FALSE);
             size *= 2;
+            orbit = reallocate_labels(orbit, size + 1);
+            for (alpha = 1; alpha <= n; ++alpha)
+               image[alpha] = reallocate_labels(image[alpha], size + 1);
          }
          orbit[++length] = image[k][j];
       }
    }
+   free(found.slot);
+   found.slot = 0;
 
-   /* with one point, pga->Degree == 1 would select the soluble algorithm */
-   if (length == 1)
+   /* with one point, pga->Degree == 1 selects the soluble algorithm;
+      where all allowable subgroups can be permuted, do so to keep the
+      choice of algorithm */
+   if (length == 1 && !large)
       goto discard;
 
    /* number the orbit in increasing order of labels */
-   orbit_labels = allocate_vector(length, 1, FALSE);
-   memcpy(orbit_labels + 1, orbit + 1, length * sizeof(int));
-   qsort(orbit_labels + 1, length, sizeof(int), compare_labels);
+   orbit_labels = allocate_labels(length + 1);
+   memcpy(orbit_labels + 1, orbit + 1, length * sizeof(Label));
+   qsort(orbit_labels + 1, length, sizeof(Label), compare_labels);
+   breadth_first = large;
 
-   perms = allocate_matrix(n, length, 1, FALSE);
+   perms = allocate_matrix(n, (int)length, 1, FALSE);
    for (j = 1; j <= length; ++j) {
-      point = label_point(orbit[j], length);
+      int pt = label_point(orbit[j], (int)length);
       for (k = 1; k <= n; ++k)
-         perms[k][point] = label_point(image[k][j], length);
+         perms[k][pt] = label_point(image[k][j], (int)length);
    }
-   *label = label_point(*label, length);
-   pga->Degree = length;
-   pga->nmr_subgroups = length;
+   *point = label_point(label, (int)length);
+   pga->Degree = (int)length;
+   pga->nmr_subgroups = (int)length;
 
    /* what else permute_subgroups does, in the same order */
    for (alpha = 1; alpha <= pga->m; ++alpha) {
@@ -330,9 +383,11 @@ int **permute_orbit(FILE *LINK_input,
    }
 
 discard:
-   free_vector(orbit, 1);
-   free_matrix(image, n, 1);
-   free_vector(found.slot, 0);
+   free(orbit);
+   for (k = 1; k <= n; ++k)
+      free(image[k]);
+   free(image);
+   free(found.slot);
    free_image_space(&space, pga);
 cleanup:
    for (k = 1; k <= n; ++k)

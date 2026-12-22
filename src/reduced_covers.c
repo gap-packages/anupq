@@ -70,7 +70,7 @@ int reduced_covers(FILE *descendant_file,
          trace_details(pga);
 
       get_definition_sets(pga);
-      compute_degree(pga);
+      compute_degree(FALSE, pga);
 
       /* establish which automorphisms induce the identity
          on the relevant subgroup of the p-multiplicator */
@@ -145,7 +145,7 @@ int reduced_covers(FILE *descendant_file,
 
    free_vector(pga->list, 0);
    free_vector(pga->available, 0);
-   free_vector(pga->offset, 0);
+   free(pga->offset);
 
    return nmr_of_covers;
 }

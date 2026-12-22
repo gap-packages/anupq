@@ -23,11 +23,12 @@ void insoluble_compute_orbits(int **orbit,
                               struct pga_vars *pga)
 {
    int *stack;
-   int *pointer;
+   int head, tail;
    int point, image;
    register int i, j;
    register int Degree = pga->Degree;
    register int nmr_of_perms = pga->nmr_of_perms;
+   Logical breadth_first = orbit_breadth_first();
 
    *orbit = allocate_vector(Degree, 1, FALSE);
 
@@ -49,15 +50,17 @@ void insoluble_compute_orbits(int **orbit,
       if (*(*orbit + i) != i)
          continue;
 
-      pointer = stack;
-      *pointer = i;
-
-      while (pointer - stack >= 0) {
-         point = *pointer;
+      /* a stack walk or, if the Schreier words must be short, a
+         breadth-first search */
+      head = 0;
+      tail = 0;
+      stack[tail++] = i;
+      while (head < tail) {
+         point = breadth_first ? stack[head++] : stack[--tail];
          for (j = 1; j <= nmr_of_perms; ++j) {
             image = perms[j][point];
             if ((image != i) && (*(*orbit + image) == image)) {
-               *pointer++ = image;
+               stack[tail++] = image;
                *(*orbit + image) = i;
                if (StandardPresentation) {
                   *(*schreier + image) = j;
@@ -65,7 +68,6 @@ void insoluble_compute_orbits(int **orbit,
                }
             }
          }
-         --pointer;
       }
    }
 

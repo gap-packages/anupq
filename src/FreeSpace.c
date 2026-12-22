@@ -125,6 +125,6 @@ void free_space(Logical soluble_computation,
    }
    free_vector(pga->map, 1);
    free_vector(pga->rep, 1);
-   free_vector(pga->powers, 0);
+   free(pga->powers);
    free_vector(pga->inverse_modp, 0);
 }
