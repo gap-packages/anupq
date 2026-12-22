@@ -118,6 +118,30 @@ AC_SUBST(GMP_LDFLAGS)
 AC_SUBST(GMP_LIBS)
 
 dnl ##
+dnl ## Packing split of the pq program: a pc generator number takes N bits of
+dnl ## a 31-bit word, the class 6, a defining generator number the rest, and
+dnl ## an exponent shares a word with an N-bit generator number
+dnl ##
+AC_ARG_WITH([pc-generator-bits],
+  [AS_HELP_STRING([--with-pc-generator-bits=N],
+    [bits for a pc generator number in pq (1 to 24, default 16); each bit
+     more doubles the limit on pc generators and halves the limits on
+     defining generators and primes])],
+  [], [with_pc_generator_bits=])
+
+if test "x$with_pc_generator_bits" != x; then
+  case "$with_pc_generator_bits" in
+    @<:@1-9@:>@|1@<:@0-9@:>@|2@<:@0-4@:>@) ;;
+    *) AC_MSG_ERROR([--with-pc-generator-bits needs an integer from 1 to 24, not '$with_pc_generator_bits']) ;;
+  esac
+  AC_DEFINE_UNQUOTED([PC_GENERATOR_BITS], [$with_pc_generator_bits],
+    [Bits for a pc generator number in a packed word of pq])
+  pq_dgen_bits=`expr 25 - $with_pc_generator_bits`
+  pq_exp_bits=`expr 31 - $with_pc_generator_bits`
+  AC_MSG_NOTICE([pq limits: 2^$with_pc_generator_bits - 1 pc generators, 2^$pq_dgen_bits - 1 defining generators, primes below 2^$pq_exp_bits, class 63])
+fi
+
+dnl ##
 dnl ## Checks for library functions.
 dnl ##
 AC_HEADER_SYS_WAIT

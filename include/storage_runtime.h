@@ -18,6 +18,9 @@ extern unsigned long MAXPC;
 /* largest class */
 extern unsigned long MAXCLASS;
 
+/* p - 1 must fit in the exponent field */
+#define EXPONENT_BITS (WORD_LENGTH - GSC2)
+
 #define INSWT(i) ((i) << SC3)
 #define WT(i) ((i) >> SC3)
 

@@ -431,9 +431,11 @@ local gens, rels, p, fpgrp, iso, identities, pcgs, len, strp, i, j, Rel,
 
   p := VALUE_PQ_OPTION("Prime", fail, datarec); # "Prime" is a `global' option
   # p may also have been taken from a p-group, bypassing the option check;
-  # the pq stores exponents in 15 bits, so it cannot handle larger primes
+  # the pq stores exponents in ANUPQData.limits.exponentbits bits, so it
+  # cannot handle larger primes
   if not ANUPQoptionChecks.Prime(p) then
-    Error("the pq program requires a prime p < 2^15, not ", p);
+    Error("the pq program requires a prime p < 2^",
+          ANUPQData.limits.exponentbits, ", not ", p);
   fi;
 
   PQ_MENU(datarec, menu);
@@ -528,12 +530,10 @@ local gens, rels, p, fpgrp, iso, identities, pcgs, len, strp, i, j, Rel,
       od;
     od;
   fi;
-  if Length(gens) > 511 then
-    # The pq program defines MAXGENS to be 511 in `../include/runtime.h'
-    # ... on the other hand, the number of pc gen'rs can be up to 65535
+  if Length(gens) > ANUPQData.limits.ndgens then
     Error("number of defining generators, ", Length(gens), ", too large.\n",
           "The pq program defines MAXGENS (the maximum number of defining\n",
-          "generators) to be 511.\n");
+          "generators) to be ", ANUPQData.limits.ndgens, ".\n");
   fi;
   datarec.gens := gens;
   datarec.rels := rels;

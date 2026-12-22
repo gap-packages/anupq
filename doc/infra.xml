@@ -133,6 +133,14 @@ the full path of the file <C>GAP_library</C> to which the
 <Item>
 the version of the current <C>pq</C> binary;
 </Item>
+<Mark><C>limits</C></Mark>
+<Item>
+the limits of the current <C>pq</C> binary, a record with fields
+<C>ndgens</C> (defining generators, 511 by default), <C>npcgens</C> (pc
+generators, 65535), <C>class</C> (63) and <C>exponentbits</C> (15; the prime
+must be less than <M>2^{15}</M>); see the option
+<C>--with-pc-generator-bits</C> in Chapter&nbsp;<Ref Chap="Installing-ANUPQ" Style="Text"/>;
+</Item>
 <Mark><C>ni</C></Mark>
 <Item>
 a data record used by non-interactive functions (see below

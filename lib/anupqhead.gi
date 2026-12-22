@@ -21,6 +21,7 @@
 ##    "outfile" . . the path of the pq output file
 ##    "SPimages"  . the path of the pq GAP_library file
 ##    "version" . . the version of the current pq binary
+##    "limits"  . . the limits of the current pq binary
 ##
 InstallValue( ANUPQData,
   rec( binary := Filename( DirectoriesPackagePrograms( "anupq" ), "pq" ),
@@ -40,6 +41,32 @@ Process( DirectoryCurrent(), ANUPQData.binary, InputTextNone(),
 ANUPQData.version := 
     ANUPQData.version{[PositionSublist( ANUPQData.version, "Version" ) + 8 ..
                        Length(ANUPQData.version) - 1] };
+
+# ... and the limits its packing of words imposes (see `pq -L'): the numbers
+# of defining and pc generators, the class, and the bits for an exponent,
+# which bound the prime; a binary without `-L' has the default limits
+ANUPQData.limits := CallFuncList( function()
+  local limits, out, line, words, value, pos;
+  limits := rec( ndgens := 511, npcgens := 65535, class := 63,
+                 exponentbits := 15 );
+  out := "";
+  Process( DirectoryCurrent(), ANUPQData.binary, InputTextNone(),
+           OutputTextString( out, false ), [ "-L" ] );
+  for line in SplitString( out, "\n" ) do
+    words := SplitString( line, " " );
+    if not IsEmpty( words ) then
+      value := Int( Remove( words ) );
+      pos := Position( [ "defining generators", "pc generators", "class",
+                         "exponent bits" ],
+                       JoinStringsWithSeparator( words, " " ) );
+      if pos <> fail and value <> fail then
+        limits.( [ "ndgens", "npcgens", "class", "exponentbits" ][pos] )
+          := value;
+      fi;
+    fi;
+  od;
+  return limits;
+end, [] );
 
 #############################################################################
 ##  

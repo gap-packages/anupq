@@ -186,6 +186,11 @@ J. Symbolic Comput. 9, 725-733.
    storage_fixed.h (for fixed version)
    runtime.h       (for runtime version)
 
+   For the fixed mode, `configure --with-pc-generator-bits=N' gives
+   N bits (1 to 24, default 16) to a pc generator and 25 - N to a
+   defining generator; the class stays at most 63, and primes must be
+   less than 2^(31 - N). `pq -L' prints the limits of a binary.
+
    On average, the fixed mode version performs 5-10% more 
    efficiently than the runtime version.
 
